@@ -1,5 +1,3 @@
-from PIL.ImageChops import screen
-
 import sound
 from settings import *
 import pygame as pg
