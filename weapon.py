@@ -3,17 +3,17 @@ from sprite_objects import *
 class Weapon(AnimatedSprite):
     def __init__(self, game, path='resources/sprites/weapon/shotgun/', scale=0.4, animation_time=90):
         super().__init__(game=game, path=f'{path}{0}.png', scale=scale, animated_time=animation_time)
+        # Skalujemy obrazy bezpośrednio przy tworzeniu listy/deque
+        loaded_images = [pg.image.load(f'{path}{i}.png').convert_alpha() for i in range(5)]
         self.images = deque(
-            [pg.image.load(f'{path}{i}.png').convert_alpha() for i in range(5)]
-        )
-        self.images = deque(
-            [pg.transform.smoothscale(img, (img.get_width() * scale, img.get_height() * scale)) for img in self.images]
+            [pg.transform.scale(img, (int(img.get_width() * scale), int(img.get_height() * scale)))
+             for img in loaded_images]
         )
         self.weapon_pos = (HALF_WIDTH - self.images[0].get_width() // 2, HEIGHT - self.images[0].get_height())
         self.reloading = False
         self.num_images = len(self.images)
         self.frame_counter = 0
-        self.damage = 50
+        self.damage = WEAPON_DAMAGE
 
     def animate_shot(self):
         if self.reloading:
